@@ -1,0 +1,66 @@
+{
+  "pins": {
+    "disko": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "disko"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v1.12.0",
+      "revision": "7121f74b976481bc36877abaf52adab2a178fcbe",
+      "url": "https://api.github.com/repos/nix-community/disko/tarball/v1.12.0",
+      "hash": "0wbx518d2x54yn4xh98cgm65wvj0gpy6nia6ra7ns4j63hx14fkq"
+    },
+    "mobile-nixos": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "mobile-nixos",
+        "repo": "mobile-nixos"
+      },
+      "branch": "development",
+      "submodules": false,
+      "revision": "e6f6d527bf6abf94dd52fbba3143a720cef96431",
+      "url": "https://github.com/mobile-nixos/mobile-nixos/archive/e6f6d527bf6abf94dd52fbba3143a720cef96431.tar.gz",
+      "hash": "0w07q9nrggg1006vh58cwp4wyigp47b84iip57vw52iypw2shfsf"
+    },
+    "nixos-facter-modules": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "nix-community",
+        "repo": "nixos-facter-modules"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "c1b29520945d3e148cd96618c8a0d1f850965d8c",
+      "url": "https://github.com/nix-community/nixos-facter-modules/archive/c1b29520945d3e148cd96618c8a0d1f850965d8c.tar.gz",
+      "hash": "1sfvz92ybnl6c22a3hgydarrpfwy7w7q27ylavh4kzghcc0q6z4m"
+    },
+    "nixpkgs": {
+      "type": "Channel",
+      "name": "nixpkgs-unstable",
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-25.11pre879700.36226520e9f7/nixexprs.tar.xz",
+      "hash": "1kb2kj08cnlm2mnpvlbvvbwy0javlkg4haf79zy1zvmwnj3r5bm7"
+    },
+    "treefmt-nix": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "numtide",
+        "repo": "treefmt-nix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "f56b1934f5f8fcab8deb5d38d42fd692632b47c2",
+      "url": "https://github.com/numtide/treefmt-nix/archive/f56b1934f5f8fcab8deb5d38d42fd692632b47c2.tar.gz",
+      "hash": "1klcfmqb4q4vvy9kdm5i9ddl26rhlyhf1mrd5aw1d4529bqnq5b5"
+    }
+  },
+  "version": 5
+}
