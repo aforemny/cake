@@ -18,10 +18,16 @@ if [[ "$test" = true ]]; then
 fi
 
 # shellcheck disable=SC2016
-cake eval --expr '
-  lib.mapAttrsToList
-    (name: value: "${lib.escapeShellArg name} ${lib.escapeShellArg value}")
-    config.nixosConfigurations.'"$nixosConfiguration"'.deployment
+cake eval \
+  --argstr nixosConfiguration "$nixosConfiguration" \
+  --expr '
+{ nixosConfiguration }:
+let
+  inherit (import <nixpkgs/lib>) escapeShellArg mapAttrsToList;
+in
+mapAttrsToList
+  (name: value: "${escapeShellArg name} ${escapeShellArg value}")
+  config.nixosConfigurations.${nixosConfiguration}.deployment
 ' |
 jq --raw-output .[] |
 while IFS=' ' read -r cmd _; do

@@ -1,4 +1,9 @@
-{ self, lib, ... }:
+{
+  config,
+  lib,
+  self,
+  ...
+}:
 {
   options = {
     nixosConfigurations = lib.mkOption {
@@ -17,8 +22,21 @@
       type = lib.types.attrsOf lib.types.raw;
       default = { };
     };
+    outputs.nixosConfigurations = lib.mkOption {
+      type = lib.types.attrsOf lib.types.raw;
+      default = { };
+    };
   };
-  config._cake.show.nixosConfigurations = lib.mapAttrsToList (
-    name: nixosConfiguration: "${name}"
-  ) self.nixosConfigurations;
+  config = {
+    _cake.show.nixosConfigurations = lib.mapAttrsToList (
+      name: nixosConfiguration: "${name}"
+    ) self.nixosConfigurations;
+    outputs.nixosConfigurations = lib.mapAttrs (
+      name: nixosConfiguration:
+      import <nixpkgs/nixos/lib/eval-config.nix> {
+        modules = [ nixosConfiguration.configuration ];
+        inherit (config._cake.nixosConfigurations) specialArgs;
+      }
+    ) self.nixosConfigurations;
+  };
 }

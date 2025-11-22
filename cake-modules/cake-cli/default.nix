@@ -15,7 +15,7 @@
   };
   config.overlays.cake-cli = (
     self: super: {
-      cake-cli = self.callPackage ./package.nix;
+      cake-cli = self.callPackage ./package.nix { };
     }
   );
 }

@@ -6,7 +6,7 @@ let
   inherit (pkgs) lib;
   cake-cli = pkgs.callPackage ./cake-modules/cake-cli/package.nix {
     cake-commands =
-      (import ./lib/evalCake.nix {
+      (import ./cake-modules/cake-cli/lib.nix {
         inherit pkgs;
         topLevel = ./.;
       }).config._cake.cake-cli.top;

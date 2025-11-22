@@ -10,12 +10,18 @@ declare test
 eval "$(docopts -G '' -h "$(sed --quiet '/^# Usage:/,/^[^#]/ { s/^# //p }' "$0")" : "$@")"
 
 system=$(
-  cake build "$nixosConfiguration" |
-  jq --raw-output
+  cake build \
+    nixosConfigurations."$nixosConfiguration".config.system.build.toplevel
 )
 target=$(
+  # shellcheck disable=SC2016
   cake eval \
-    --expr config.nixosConfigurations."$nixosConfiguration".deployment.ssh |
+    --argstr nixosConfiguration "$nixosConfiguration" \
+    --expr '
+    { nixosConfiguration
+    }:
+    config.nixosConfigurations.${nixosConfiguration}.deployment.ssh
+    ' |
   jq --raw-output
 )
 

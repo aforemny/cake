@@ -1,16 +1,21 @@
 # Usage:
-#   cake-build <nixosConfiguration>
+#   cake-build <attrPath>
 #
 # Options:
 #   -h, --help  Show this help
 
-declare nixosConfiguration
+declare attrPath
 eval "$(docopts -G '' -h "$(sed --quiet '/^# Usage:/,/^[^#]/ { s/^# //p }' "$0")" : "$@")"
 
-cake eval --expr '
-{ config, ... }:
-  (import <nixpkgs/nixos/lib/eval-config.nix> {
-    modules = [ config.nixosConfigurations.'"$nixosConfiguration"'.configuration ];
-    inherit (config._cake.nixosConfigurations) specialArgs;
-  }).config.system.build.toplevel
-' | jq --raw-output
+cake eval --argstr attrPath "$attrPath" --expr '
+{ attrPath
+}:
+let
+  inherit (import <nixpkgs/lib>)
+    getAttrFromPath
+    splitString
+    ;
+in
+getAttrFromPath (splitString "." attrPath) config.outputs
+' |
+jq --raw-output

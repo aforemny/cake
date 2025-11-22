@@ -1,31 +1,30 @@
-declare root
+declare lib root
 
 # Usage:
-#   cake-eval --expr <expr1>
+#   cake-eval [(--argstr <name> <value>)...] --expr <expr1>
 #
 # Options:
 #   -h, --help  Show this help
 
+declare argstr
 declare expr1
+declare -a name
+declare -a value
 eval "$(docopts -G '' -h "$(sed --quiet '/# Usage/,/^[^#]/ {s/^# //p}' "$0")" : "$@")"
 
-# shellcheck disable=SC2016
-nix-instantiate --read-write-mode --eval --expr --json --strict '
+declare -a args
+for i in $(seq 0 "$((argstr - 1))"); do
+  args+=(--argstr "${name[$i]}" "${value[$i]}")
+done
+args+=(
+  --read-write-mode
+  --eval
+  --expr
+  --json
+  --strict
+)
+nix-instantiate "${args[@]}" --expr '
 let
-  inherit (import <nixpkgs> {}) pkgs lib;
-  inherit (
-    let
-      self = lib.evalModules {
-        modules = [ '"$root"'/cake.nix ];
-        specialArgs = {
-          self = self.config;
-          root = '"$root"';
-        };
-      };
-    in
-    self
-  ) config options;
+  inherit (import '"$lib"' { topLevel = toString '"$root"'; }) config options;
 in
-if builtins.isFunction ('"$expr1"')
-  then ('"$expr1"') { inherit config options; }
-  else '"$expr1"
+'"$expr1"

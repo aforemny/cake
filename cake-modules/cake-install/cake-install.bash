@@ -8,22 +8,27 @@ declare nixosConfiguration
 eval "$(docopts -G '' -h "$(sed --quiet '/^# Usage:/,/^[^#]/ { s/^# //p }' "$0")" : "$@")"
 
 target=$(
+  # shellcheck disable=SC2016
   cake eval \
-    --expr config.nixosConfigurations."$nixosConfiguration".deployment.ssh |
+    --argstr nixosConfiguration "$nixosConfiguration" \
+    --expr '
+{ nixosConfiguration }:
+config.nixosConfigurations.${nixosConfiguration}.deployment.ssh
+    ' |
   jq --raw-output
 )
 readarray -t storePaths < <(
-  cake eval --expr '
-  { config, ... }:
-    let
-      inherit (
-          (import <nixpkgs/nixos/lib/eval-config.nix> {
-            modules = [ config.nixosConfigurations.'"$nixosConfiguration"'.configuration ];
-            inherit (config._cake.nixosConfigurations) specialArgs;
-          }).config.system.build
-        ) diskoScript toplevel;
-    in
-    [ diskoScript toplevel ]
+  # shellcheck disable=SC2016
+  cake eval \
+    --argstr nixosConfiguration "$nixosConfiguration" \
+    --expr '
+{ nixosConfiguration }:
+let
+  inherit (
+    config.outputs.nixosConfigurations.${nixosConfiguration}.config.system.build
+  ) diskoScript toplevel;
+in
+[ diskoScript toplevel ]
   ' |
   jq --raw-output .[]
 )
