@@ -19,7 +19,7 @@ config.nixosConfigurations.${nixosConfiguration}.deployment.ssh
 )
 readarray -t storePaths < <(
   # shellcheck disable=SC2016
-  cake eval \
+  cake build \
     --argstr nixosConfiguration "$nixosConfiguration" \
     --expr '
 { nixosConfiguration }:
@@ -29,7 +29,6 @@ let
   ) diskoScript toplevel;
 in
 [ diskoScript toplevel ]
-  ' |
-  jq --raw-output .[]
+  '
 )
 nixos-anywhere --target-host "$target" --store-paths "${storePaths[@]}"
