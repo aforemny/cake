@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   options.nixosConfigurations = lib.mkOption {
     type = lib.types.lazyAttrsOf (
@@ -14,7 +14,7 @@
       }
     );
   };
-  config._cake.cake-cli.cake-deploy.commands.ssh =
-    (import <nixpkgs> { }).callPackage ./package.nix
-      { };
+  config._cake.cake-cli.cake-deploy.commands.ssh = (import <nixpkgs> { }).callPackage ./package.nix {
+    inherit (config._cake.cake-cli.cake-deploy) postCopyClosure;
+  };
 }

@@ -26,6 +26,15 @@ target=$(
 )
 
 nix-copy-closure --to "$target" "$system"
+
+runHook() {
+  if declare -F "$1" >/dev/null 2>&1; then
+    "$@"
+  fi
+}
+
+runHook postCopyClosure
+
 if [[ ! "$test" = true ]]; then
   ssh "$target" nix-env --profile /nix/var/nix/profiles/system --set "$system"
 fi

@@ -28,6 +28,10 @@
           paths = lib.attrValues config._cake.cake-cli.cake-deploy.commands;
         };
       };
+      postCopyClosure = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+      };
     };
   };
   config = lib.mkIf (options._cake ? "cake-cli") {
