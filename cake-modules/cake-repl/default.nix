@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
-  config._cake.cake-cli.commands.repl = (import <nixpkgs> { }).callPackage ./package.nix { };
+  config._cake.cake-cli.commands.repl = pkgs.callPackage ./package.nix { };
 }

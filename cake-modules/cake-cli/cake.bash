@@ -1,9 +1,5 @@
 #! /usr/bin/env bash
 
-lib=@lib@
-
-root="$(realpath "$(git rev-parse --show-toplevel)")"
-
 showHelp() {
   echo Usage:
   cake eval --expr '
@@ -23,5 +19,4 @@ if [[ $# -eq 0 ]]; then
 fi
 
 cmd=$1; shift
-export lib root
 exec cake-"$cmd" "$@"

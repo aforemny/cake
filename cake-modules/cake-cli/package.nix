@@ -8,7 +8,7 @@ writeShellApplication {
   name = "cake";
   text = builtins.readFile (
     replaceVars ./cake.bash {
-      lib = ./lib.nix;
+      #lib = ./lib.nix;
     }
   );
   runtimeInputs = [

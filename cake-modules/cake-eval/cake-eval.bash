@@ -1,5 +1,3 @@
-declare lib root
-
 # Usage:
 #   cake-eval [(--argstr <name> <value>)...] --expr <expr1>
 #
@@ -23,8 +21,4 @@ args+=(
   --json
   --strict
 )
-nix-instantiate "${args[@]}" --expr '
-let
-  inherit (import '"$lib"' { topLevel = toString '"$root"'; }) config options;
-in
-'"$expr1"
+nix-instantiate "${args[@]}" --expr 'with (import ./. {}); '"$expr1"

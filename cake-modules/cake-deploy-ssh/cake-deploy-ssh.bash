@@ -1,31 +1,18 @@
 # Usage:
-#   cake-deploy-ssh [--boot | --test] <nixosConfiguration>
+#   cake-deploy-ssh [--boot | --switch] --target <target1> --expr <expr1>
 #
 # Options:
 #   -h, --help  Show this help
 
-declare nixosConfiguration
 declare boot
-declare test
+declare switch
+declare target1
+declare expr1
 eval "$(docopts -G '' -h "$(sed --quiet '/^# Usage:/,/^[^#]/ { s/^# //p }' "$0")" : "$@")"
 
-system=$(
-  cake build \
-    nixosConfigurations."$nixosConfiguration".config.system.build.toplevel
-)
-target=$(
-  # shellcheck disable=SC2016
-  cake eval \
-    --argstr nixosConfiguration "$nixosConfiguration" \
-    --expr '
-    { nixosConfiguration
-    }:
-    config.nixosConfigurations.${nixosConfiguration}.deployment.ssh
-    ' |
-  jq --raw-output
-)
+system=$(cake build --expr "$expr1")
 
-nix-copy-closure --to "$target" "$system"
+nix-copy-closure --to "$target1" "$system"
 
 runHook() {
   if declare -F "$1" >/dev/null 2>&1; then
@@ -35,16 +22,16 @@ runHook() {
 
 runHook postCopyClosure
 
-if [[ ! "$test" = true ]]; then
-  ssh "$target" nix-env --profile /nix/var/nix/profiles/system --set "$system"
+if [[ "$boot" = true || "$switch" = true ]]; then
+  ssh "$target1" nix-env --profile /nix/var/nix/profiles/system --set "$system"
 fi
 # shellcheck disable=SC2029
-ssh "$target" "$system"/bin/switch-to-configuration "$(
+ssh "$target1" "$system"/bin/switch-to-configuration "$(
   if [[ "$boot" = true ]]; then
     echo boot
-  elif [[ "$test" = true ]]; then
-    echo test
-  else
+  elif [[ "$switch" = true ]]; then
     echo switch
+  else
+    echo test
   fi
 )"

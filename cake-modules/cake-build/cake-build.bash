@@ -1,5 +1,3 @@
-declare lib root
-
 # Usage:
 #   cake-build [(--argstr <name> <value>)...] [--expr] <attrPath>
 #
@@ -20,15 +18,11 @@ done
 
 if [[ "$expr" = true ]]; then
   nix-build "${args[@]}" --expr '
-let
-  inherit (import '"$lib"' { topLevel = toString '"$root"'; }) config options;
-in
+with (import ./. {});
 '"$attrPath"
 else
   nix-build "${args[@]}" --argstr attrPath "$attrPath" --expr '
-let
-  inherit (import '"$lib"' { topLevel = toString '"$root"'; }) config options;
-in
+with (import ./. {});
 { attrPath
 }:
 let
@@ -37,6 +31,6 @@ let
     splitString
     ;
 in
-getAttrFromPath (splitString "." attrPath) config.outputs
+getAttrFromPath (splitString "." attrPath) config
   '
 fi

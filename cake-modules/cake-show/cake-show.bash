@@ -7,6 +7,7 @@
 # shellcheck disable=SC2016
 cake eval --expr '
 let
+  lib = import <nixpkgs/lib>;
   attrNames = builtins.attrNames config;
 in
 lib.concatLines (
@@ -15,6 +16,6 @@ lib.concatLines (
       ["- ${attrName}"]
       ++ lib.map (string: "  - ${string}") (config._cake.show.${attrName} or [])
     )
-    (lib.filter (attrName: attrName != "_cake") attrNames))
+    (lib.filter (attrName: !(lib.hasPrefix "_" attrName)) attrNames))
 ' |
 jq --raw-output

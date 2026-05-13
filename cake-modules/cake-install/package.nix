@@ -1,9 +1,17 @@
 {
+  lib,
   nixos-anywhere,
   writeShellApplication,
+  # hooks
+  preInstall,
 }:
 writeShellApplication {
   name = "cake-install";
-  text = builtins.readFile ./cake-install.bash;
+  text = ''
+    ${lib.optionalString (preInstall != null) ''
+      preInstall() {
+        ${preInstall} }''}
+    ${builtins.readFile ./cake-install.bash}
+  '';
   runtimeInputs = [ nixos-anywhere ];
 }

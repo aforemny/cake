@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   options._cake.cake-cli = {
     commands = lib.mkOption {
@@ -7,7 +12,7 @@
     };
     top = lib.mkOption {
       type = lib.types.package;
-      default = (import <nixpkgs> { }).symlinkJoin {
+      default = pkgs.symlinkJoin {
         name = "cake-commands";
         paths = lib.attrValues config._cake.cake-cli.commands;
       };

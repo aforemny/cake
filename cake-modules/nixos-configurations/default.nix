@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   self,
   ...
 }:
@@ -33,7 +34,7 @@
     ) self.nixosConfigurations;
     outputs.nixosConfigurations = lib.mapAttrs (
       name: nixosConfiguration:
-      import <nixpkgs/nixos/lib/eval-config.nix> {
+      import "${pkgs.path}/nixos/lib/eval-config.nix" {
         modules = [ nixosConfiguration.configuration ];
         inherit (config._cake.nixosConfigurations) specialArgs;
       }
