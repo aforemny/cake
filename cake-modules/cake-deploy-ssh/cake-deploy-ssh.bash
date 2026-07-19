@@ -1,11 +1,11 @@
 # Usage:
-#   cake-deploy-ssh [--boot | --switch] --target <target1> --expr <expr1>
+#   cake-deploy-ssh [--boot | --test] --target <target1> --expr <expr1>
 #
 # Options:
 #   -h, --help  Show this help
 
 declare boot
-declare switch
+declare test
 declare target1
 declare expr1
 eval "$(docopts -G '' -h "$(sed --quiet '/^# Usage:/,/^[^#]/ { s/^# //p }' "$0")" : "$@")"
@@ -22,16 +22,16 @@ runHook() {
 
 runHook postCopyClosure
 
-if [[ "$boot" = true || "$switch" = true ]]; then
+if [[ "$test" != true ]]; then
   ssh "$target1" nix-env --profile /nix/var/nix/profiles/system --set "$system"
 fi
 # shellcheck disable=SC2029
 ssh "$target1" "$system"/bin/switch-to-configuration "$(
   if [[ "$boot" = true ]]; then
     echo boot
-  elif [[ "$switch" = true ]]; then
-    echo switch
-  else
+  elif [[ "$test" = true ]]; then
     echo test
+  else
+    echo switch
   fi
 )"
